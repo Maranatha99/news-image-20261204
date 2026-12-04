@@ -11,10 +11,11 @@ timeline (the twist: the day told as a clock), 13 numbered stories
 each with its own flat code-drawn illustration, world map with
 numbered pins, briefs, DATE CHECK box, sources footer.
 
-Font revised 4 Dec (rev2, at Bos's request "lebih tebal + rapi"):
-glyphs widened (XWIDE 1.22), strokes thickened (t=size/6, min 2
-for size>=9), m/r/u/e/6/%/euro redrawn; sizes rebalanced so the
-wider text still fits the cards.
+Font revised 4 Dec (rev3, at Bos's request "pakai font awal"):
+back to the early all-caps stroke font from news-image-20261203
+rev2 (verbatim glyphs, 4x6 grid); every text is upper-case, so
+the mixed-case wobble is gone. Sizes rebalanced so the wider
+caps text still fits the cards.
 
 All 13 main stories happened, or were first reported, on Friday
 4 December 2026, verified against Reuters/AP/BBC/Al Jazeera/
@@ -193,151 +194,153 @@ def png_bytes(cv):
             + chunk(b"IDAT", comp) + chunk(b"IEND", b""))
 
 # ---------------------------------------------------------------- vector font
-# Own stroke font. Grid: x 0..6, y 0..14. Capitals y 0..11, baseline
-# y=11, lowercase x-height y 4..11, descenders to y=14. Each glyph is
-# strokes separated by ";", each stroke a polyline of "x,y" points.
-FONT = {
-    "A": "0,11 3,0 6,11;2,7 4,7",
-    "B": "0,0 0,11;0,0 4,0 6,1 6,3 4,5 0,5;0,5 4,5 6,6 6,9 4,11 0,11",
-    "C": "6,2 5,0 2,0 0,2 0,9 2,11 5,11 6,9",
-    "D": "0,0 0,11;0,0 4,0 6,2 6,9 4,11 0,11",
-    "E": "0,0 0,11;0,0 6,0;0,5 5,5;0,11 6,11",
-    "F": "0,0 0,11;0,0 6,0;0,5 5,5",
-    "G": "6,2 5,0 2,0 0,2 0,9 2,11 5,11 6,9 6,6;6,6 3,6",
-    "H": "0,0 0,11;6,0 6,11;0,5 6,5",
-    "I": "3,0 3,11;1,0 5,0;1,11 5,11",
-    "J": "6,0 6,8 5,11 2,11 1,9",
-    "K": "0,0 0,11;6,0 0,5;1,4 6,11",
-    "L": "0,0 0,11;0,11 6,11",
-    "M": "0,11 0,0 3,6 6,0 6,11",
-    "N": "0,11 0,0 6,11 6,0",
-    "O": "2,0 5,0 6,2 6,9 5,11 2,11 0,9 0,2 2,0",
-    "P": "0,0 0,11;0,0 4,0 6,1 6,4 4,5 0,5",
-    "Q": "2,0 5,0 6,2 6,9 5,11 2,11 0,9 0,2 2,0;4,8 6,11",
-    "R": "0,0 0,11;0,0 4,0 6,1 6,4 4,5 0,5;4,5 6,11",
-    "S": "5,1 4,0 2,0 1,1 0,3 1,5 5,6 6,8 6,10 5,11 3,11 1,10",
-    "T": "0,0 6,0;3,0 3,11",
-    "U": "0,0 0,8 1,11 5,11 6,8 6,0",
-    "V": "0,0 3,11 6,0",
-    "W": "0,0 1,11 3,4 5,11 6,0",
-    "X": "0,0 6,11;6,0 0,11",
-    "Y": "0,0 3,5 6,0;3,5 3,11",
-    "Z": "0,0 6,0 0,11 6,11",
-    "a": "1,5 5,5 6,6 6,9 5,11 1,11 0,10 0,7 1,5;6,4 6,11",
-    "b": "0,0 0,11;0,7 1,5 5,5 6,6 6,9 5,11 1,11 0,10",
-    "c": "6,6 5,4 2,4 0,6 0,9 2,11 5,11 6,9",
-    "d": "6,0 6,11;6,7 5,5 1,5 0,6 0,9 1,11 5,11 6,10",
-    "e": "6,9 6,7 5,5 2,5 0,7 0,9 2,11 5,11 6,10;0,8 6,8",
-    "f": "4,0 2,0 1,2 1,11;0,5 4,5",
-    "g": "6,5 5,4 1,4 0,5 0,9 1,11 5,11 6,10 6,7;6,11 6,13 5,14 2,14 1,12",
-    "h": "0,0 0,11;0,7 1,5 5,5 6,6 6,11",
-    "i": "3,4 3,11;3,0 3,2",
-    "j": "4,4 4,12 3,14 1,14;4,0 4,2",
-    "k": "0,0 0,11;5,4 0,7;1,6 5,11",
-    "l": "2,0 2,11",
-    "m": "0,11 0,5 1,4 2,4 3,5 3,11;3,5 4,4 5,4 6,6 6,11",
-    "n": "0,11 0,5 1,4 5,4 6,5 6,11",
-    "o": "1,5 5,5 6,6 6,9 5,11 1,11 0,10 0,7 1,5",
-    "p": "0,4 0,14;0,7 1,5 5,5 6,6 6,9 5,11 1,11 0,10",
-    "q": "6,4 6,14;6,7 5,5 1,5 0,6 0,9 1,11 5,11 6,10",
-    "r": "0,11 0,4;0,7 1,4 5,4 6,6",
-    "s": "5,5 4,4 2,4 1,5 0,7 1,8 5,8 6,9 6,10 5,11 3,11 1,10",
-    "t": "3,0 3,11;1,6 5,6;3,11 5,11",
-    "u": "0,4 0,9 2,11 4,11 6,9 6,4",
-    "v": "0,4 3,11 6,4",
-    "w": "0,4 1,11 3,5 5,11 6,4",
-    "x": "0,4 6,11;6,4 0,11",
-    "y": "0,4 3,11 6,4;3,11 3,13 2,14",
-    "z": "0,4 6,4 0,11 6,11",
-    "0": "2,0 5,0 6,2 6,9 5,11 2,11 0,9 0,2 2,0",
-    "1": "3,0 3,11;2,2 3,0;1,11 5,11",
-    "2": "1,2 2,0 4,0 6,2 6,4 4,6 0,11 6,11",
-    "3": "1,1 2,0 4,0 6,2 6,3 4,5 3,5;3,5 5,5 6,6 6,9 5,11 3,11 1,10",
-    "4": "4,0 4,11;0,7 6,7;0,7 4,0",
-    "5": "6,0 0,0 0,5 4,5 6,6 6,9 5,11 2,11 0,10",
-    "6": "6,2 5,0 2,0 1,2 0,5 0,8 1,11 5,11 6,9 6,7 5,5 2,5 1,6",
-    "7": "0,0 6,0 3,11",
-    "8": "2,0 5,0 6,1 6,3 5,5 2,5 1,3 1,1 2,0;2,5 5,5 6,7 6,9 5,11 2,11 1,9 1,7 2,5",
-    "9": "2,1 4,0 6,2 6,5 5,7 2,7 1,5 1,3 2,1;6,5 6,10 5,11 3,11",
-    ".": "3,10 3,11",
-    ",": "3,10 3,12 2,14",
-    ":": "3,3 3,4;3,9 3,10",
-    ";": "3,3 3,4;3,9 3,12 2,14",
-    "'": "4,0 3,2",
-    '"': "2,0 2,2;4,0 4,2",
-    "-": "1,7 5,7",
-    "\u2013": "0,7 6,7",
-    "\u2014": "0,7 6,7",
-    "(": "4,0 2,3 2,8 4,11",
-    ")": "2,0 4,3 4,8 2,11",
-    "/": "5,0 1,11",
-    "%": "5,0 1,11;1,0 3,0 3,2 1,2;4,9 6,9 6,11 4,11",
-    "$": "3,0 3,11;5,2 4,0 2,0 1,1 0,3 1,5 5,6 6,8 6,10 5,11 3,11 1,10",
-    "\u20ac": "6,2 5,0 2,0 0,2 0,9 2,11 5,11 6,9;0,4 6,4;0,7 6,7",
-    "\u00b0": "2,0 4,0 4,2 2,2 2,0",
-    "+": "3,4 3,10;0,7 6,7",
-    "!": "3,0 3,8;3,10 3,11",
-    "?": "2,1 3,0 5,0 6,2 6,3 4,5 3,6 3,7;3,10 3,11",
-    "\u00b7": "2,7 2,8",
+# The early all-caps stroke font from news-image-20261203 rev2 (3 Dec),
+# used verbatim: geometric capitals on a 4x6 grid, advance 6 (4 narrow).
+# All text is upper-cased, so every glyph stays in the simple geometric
+# style that reads like a real newspaper. Added glyphs (same style):
+# euro, degree, en/em dash, middle dot, right quote.
+
+_FONT_RAW = {
+    "A": "0,6 2,0 4,6|1,4 3,4",
+    "B": "0,0 0,6|0,0 3,0 4,1 4,2 3,3 0,3|0,3 3,3 4,4 4,5 3,6 0,6",
+    "C": "4,1 3,0 1,0 0,1 0,5 1,6 3,6 4,5",
+    "D": "0,0 0,6|0,0 3,0 4,1 4,5 3,6 0,6",
+    "E": "0,0 0,6|0,0 4,0|0,3 3,3|0,6 4,6",
+    "F": "0,0 0,6|0,0 4,0|0,3 3,3",
+    "G": "4,1 3,0 1,0 0,1 0,5 1,6 3,6 4,5 4,3|3,3 4,3",
+    "H": "0,0 0,6|4,0 4,6|0,3 4,3",
+    "I": "2,0 2,6|0,0 4,0|0,6 4,6",
+    "J": "1,0 4,0|4,0 4,5 3,6 1,6 0,5",
+    "K": "0,0 0,6|4,0 0,3|1,3 4,6",
+    "L": "0,0 0,6|0,6 4,6",
+    "M": "0,6 0,0 2,3 4,0 4,6",
+    "N": "0,6 0,0 4,6 4,0",
+    "O": "1,0 3,0 4,1 4,5 3,6 1,6 0,5 0,1 1,0",
+    "P": "0,0 0,6|0,0 3,0 4,1 4,2 3,3 0,3",
+    "Q": "1,0 3,0 4,1 4,5 3,6 1,6 0,5 0,1 1,0|3,4 4,6",
+    "R": "0,0 0,6|0,0 3,0 4,1 4,2 3,3 0,3|2,3 4,6",
+    "S": "4,1 3,0 1,0 0,1 0,2 1,3 3,3 4,4 4,5 3,6 1,6 0,5",
+    "T": "0,0 4,0|2,0 2,6",
+    "U": "0,0 0,5 1,6 3,6 4,5 4,0",
+    "V": "0,0 2,6 4,0",
+    "W": "0,0 1,6 2,3 3,6 4,0",
+    "X": "0,0 4,6|4,0 0,6",
+    "Y": "0,0 2,3 4,0|2,3 2,6",
+    "Z": "0,0 4,0 0,6 4,6",
+    "0": "1,0 3,0 4,1 4,5 3,6 1,6 0,5 0,1 1,0",
+    "1": "1,1 2,0 2,6|0,6 4,6",
+    "2": "0,1 1,0 3,0 4,1 4,2 0,6 4,6",
+    "3": "0,1 1,0 3,0 4,1 4,2 3,3|3,3 4,4 4,5 3,6 1,6 0,5",
+    "4": "0,0 0,3 4,3|3,0 3,6",
+    "5": "4,0 0,0 0,3 3,3 4,4 4,5 3,6 1,6 0,5",
+    "6": "4,1 3,0 1,0 0,1 0,5 1,6 3,6 4,5 4,4 3,3 0,3",
+    "7": "0,0 4,0 2,6",
+    "8": "1,0 3,0 4,1 4,2 3,3 1,3 0,2 0,1 1,0|1,3 3,3 4,4 4,5 3,6 1,6 0,5 0,4 1,3",
+    "9": "1,0 3,0 4,1 4,3 3,4 1,4 0,3 0,1 1,0|4,2 4,6",
     " ": "",
+    ".": "2,6 2,6",
+    ",": "2,6 1,7",
+    ":": "2,2 2,2|2,5 2,5",
+    ";": "2,2 2,2|2,5 2,6 1,7",
+    "!": "2,0 2,4|2,6 2,6",
+    "?": "1,1 2,0 3,0 4,1 4,2 3,3 2,3|2,5 2,5",
+    "-": "0,3 4,3",
+    "(": "3,0 2,1 1,3 2,5 3,6",
+    ")": "1,0 2,1 3,3 2,5 1,6",
+    "/": "4,6 0,0",
+    "&": "4,6 0,2 1,0 3,0 4,1 3,3 0,6 4,6",
+    "%": "4,6 0,0|1,1 1,1|3,5 3,5",
+    '"': "1,0 1,2|3,0 3,2",
+    "'": "2,0 1,2",
+    "$": "2,0 2,7|4,1 3,0 1,0 0,1 0,2 1,3 3,3 4,4 4,5 3,6 1,6 0,5",
+    "+": "0,3 4,3|2,1 2,5",
+    "=": "0,2 4,2|0,4 4,4",
+    "*": "2,0 2,6|0,2 4,4|4,2 0,4",
+    "#": "1,0 1,6|3,0 3,6|0,2 4,2|0,4 4,4",
+    "€": "4,1 3,0 1,0 0,1 0,5 1,6 3,6 4,5|0,2 3,2|0,4 3,4",
+    "°": "1,0 3,0 4,1 3,2 1,2 0,1 1,0",
+    "–": "0,3 4,3",
+    "—": "0,3 4,3",
+    "·": "2,3 2,3",
+    "’": "2,0 1,2",
 }
-NARROW = set("il1.,:;'\"!°·")
-ADV = {"f": 5, "t": 6, " ": 4}
+
+_NARROW = set("I.,:;'\"()/-·–—° ")
 
 
-def _glyph(ch):
-    s = FONT.get(ch)
-    if s is None:
-        return []
-    strokes = []
-    for part in s.split(";"):
-        pts = []
-        for tok in part.split():
-            a, b = tok.split(",")
-            pts.append((int(a), int(b)))
-        if len(pts) >= 2:
-            strokes.append(pts)
-        elif len(pts) == 1:
-            strokes.append([pts[0], pts[0]])
-    return strokes
+def _parse_font(raw):
+    out = {}
+    for ch, s in raw.items():
+        strokes = []
+        if s:
+            for st in s.split("|"):
+                pts = []
+                for p in st.split(" "):
+                    a, b = p.split(",")
+                    pts.append((int(a), int(b)))
+                strokes.append(pts)
+        out[ch] = strokes
+    return out
+
+
+FONT = _parse_font(_FONT_RAW)
 
 
 def _adv(ch):
-    if ch in ADV:
-        return ADV[ch]
-    if ch in NARROW:
-        return 4
-    return 7
+    return 4 if ch in _NARROW else 6
 
 
-XWIDE = 1.22  # horizontal stretch: the old 6-wide grid read tall-thin
+def _stroke_w(unit):
+    if unit <= 2:
+        return 1
+    if unit <= 3.5:
+        return 2
+    if unit <= 5:
+        return 3
+    return 4
 
 
 def text_width(s, size):
-    sc = size / 11.0 * XWIDE
-    return sum(_adv(ch) * sc for ch in s)
+    s = s.upper()
+    if not s:
+        return 0
+    total = sum(_adv(ch) for ch in s)
+    unit = size / 6.0
+    return int(round((total - 1) * unit))
+
+
+def draw_char(cv, x, y, ch, unit, color):
+    strokes = FONT.get(ch, FONT[" "])
+    t = _stroke_w(unit)
+    for pts in strokes:
+        if len(pts) == 1:
+            px = x + int(round(pts[0][0] * unit))
+            py = y + int(round(pts[0][1] * unit))
+            cv.circle(px, py, max(1, t // 2), color)
+            continue
+        for i in range(len(pts) - 1):
+            x0 = x + int(round(pts[i][0] * unit))
+            y0 = y + int(round(pts[i][1] * unit))
+            x1 = x + int(round(pts[i + 1][0] * unit))
+            y1 = y + int(round(pts[i + 1][1] * unit))
+            cv.seg(x0, y0, x1, y1, color, t)
 
 
 def draw_text(cv, x, y, s, size, color, align="left"):
     """Draw text; y is the TOP of the cap height. Returns width drawn."""
-    sc = size / 11.0
-    xsc = sc * XWIDE
-    t = 1 if size <= 8 else max(2, int(round(size / 6.0)))
+    s = s.upper()
+    unit = size / 6.0
     w = text_width(s, size)
     if align == "center":
-        x -= w / 2
+        x = x - w // 2
     elif align == "right":
-        x -= w
+        x = x - w
+    x = int(round(x))
+    y = int(round(y))
     cx = x
     for ch in s:
-        for stroke in _glyph(ch):
-            for i in range(len(stroke) - 1):
-                x0, y0 = stroke[i]
-                x1, y1 = stroke[i + 1]
-                cv.seg(int(round(cx + x0 * xsc)), int(round(y + y0 * sc)),
-                       int(round(cx + x1 * xsc)), int(round(y + y1 * sc)),
-                       color, t)
-        cx += _adv(ch) * xsc
+        draw_char(cv, cx, y, ch, unit, color)
+        cx += int(round(_adv(ch) * unit))
     return w
 
 
@@ -360,10 +363,11 @@ def wrap(s, size, maxw):
 
 def draw_para(cv, x, y, s, size, color, maxw, leading):
     """Draw wrapped paragraph; returns y after the last line."""
-    for line in wrap(s, size, maxw):
-        draw_text(cv, x, y, line, size, color)
-        y += leading
-    return y
+    lh = leading
+    lines = wrap(s, size, maxw)
+    for i, ln in enumerate(lines):
+        draw_text(cv, x, y + i * lh, ln, size, color)
+    return y + len(lines) * lh
 
 # ---------------------------------------------------------------- illustrations
 class Ill:
@@ -472,7 +476,7 @@ def ill_italy(cv, x, y, w, h):
     for i in range(5):
         p.rect(25 + i * 30, 28, 8, 8, BLACK)
     p.rect(60, 4, 60, 12, RED)
-    p.text(90, 6, "SCIOPERO", 8, WHITE, "center")
+    p.text(90, 6, "SCIOPERO", 7, WHITE, "center")
 
 
 def ill_jobs(cv, x, y, w, h):
@@ -721,24 +725,27 @@ def draw_card(cv, x, y, w, h, num, hero):
     kicker, headline, body, source, badge, bg, fg = STORIES[num - 1]
     cv.fill_rect(x, y, w, h, WHITE)
     cv.rect(x, y, w, h, LGREY, 1)
-    ih = 62 if hero else 40
+    ih = 54 if hero else 40
     ILLUSTRATIONS[num - 1](cv, x, y, w, ih)
     cv.circle(x + 17, y + 16, 10, TEAL)
     draw_text(cv, x + 17, y + 11, str(num), 11, WHITE, "center")
     ty = y + ih + 4
     draw_text(cv, x + 7, ty, kicker, 9, RED)
     ty += 14
-    hs = 12 if hero else 11
+    hs = 11 if hero else 9
     for line in wrap(headline, hs, w - 14):
         draw_text(cv, x + 7, ty, line, hs, INK)
-        ty += hs + 5
+        ty += hs + 4
     ty += 1
-    bs = 9 if hero else 8.5
+    bs = 8.5 if hero else 8
     for line in wrap(body, bs, w - 14):
         draw_text(cv, x + 7, ty, line, bs, (51, 51, 51))
-        ty += bs + 3
+        ty += bs + 2
     sy = y + h - 13
-    ss = 8 if hero else 7.5
+    ss = 7.5 if hero else 7
+    while ss > 5.5 and (7 + text_width(source, ss) + 6
+                        + text_width(badge, ss) + 10) > w - 7:
+        ss -= 0.5
     draw_text(cv, x + 7, sy, source, ss, GREY)
     bw = text_width(badge, ss) + 10
     bx = int(x + 7 + text_width(source, ss) + 6)
@@ -750,10 +757,10 @@ def build():
     cv = Canvas(W, H, PAPER)
     # ---- header
     cv.fill_rect(0, 0, W, 100, TEAL)
-    draw_text(cv, 16, 12, "THE WORLD TODAY", 40, WHITE)
+    draw_text(cv, 16, 12, "THE WORLD TODAY", 32, WHITE)
     draw_text(cv, 16, 64, "ONE DAY \u00b7 ONE PAGE \u00b7 EVERY STORY DATED",
               10, GOLD)
-    draw_text(cv, 1008, 10, "FRIDAY, 4 DECEMBER 2026", 24, LGOLD,
+    draw_text(cv, 1008, 10, "FRIDAY, 4 DECEMBER 2026", 20, LGOLD,
               "right")
     draw_text(cv, 1008, 46, "13 STORIES \u00b7 6 CONTINENTS \u00b7 15 SOURCES",
               9, (191, 224, 210), "right")
@@ -761,18 +768,18 @@ def build():
               (191, 224, 210), "right")
     # ---- ticker
     cv.fill_rect(0, 100, W, 26, GOLD)
-    draw_text(cv, 16, 106, "KYIV HOLDS DAY OF MOURNING", 10, DARKRED)
-    tw = text_width("KYIV HOLDS DAY OF MOURNING ", 10)
+    draw_text(cv, 16, 106, "KYIV HOLDS DAY OF MOURNING", 8, DARKRED)
+    tw = text_width("KYIV HOLDS DAY OF MOURNING ", 8)
     draw_text(cv, 16 + tw, 106,
               "\u00b7 KIM RETURNS HOME \u00b7 US JOBS DUE 13:30 UTC "
               "\u00b7 ITALY STRIKE \u00b7 SYDNEY 41\u00b0C \u00b7 BOLTON "
-              "SENTENCED TODAY", 10, INK)
+              "SENTENCED TODAY", 8, INK)
     # ---- stats strip
     cv.fill_rect(0, 126, W, 54, WHITE)
     for i, (num, lbl) in enumerate(STATS):
         cx = int((i + 0.5) * W / 6)
         draw_text(cv, cx, 134, num, 22, TEAL, "center")
-        draw_text(cv, cx, 162, lbl, 8, GREY, "center")
+        draw_text(cv, cx, 162, lbl, 7, GREY, "center")
         if i:
             cv.vline(int(i * W / 6), 132, 42, (227, 220, 198), 1)
     cv.hline(0, 178, W, TEAL, 2)
@@ -780,14 +787,16 @@ def build():
     cv.fill_rect(0, 180, W, 44, CREAM)
     draw_text(cv, 16, 186, "FRIDAY, HOUR BY HOUR (UTC)", 9, TEAL)
     cv.hline(16, 208, W - 32, GOLD, 2)
-    for tm, txt, ex in TIMELINE:
+    ex = 16
+    for tm, txt, _ in TIMELINE:
         full = tm + " " + txt
-        twd = text_width(full, 8)
+        twd = text_width(full, 6)
         cx = ex + twd / 2
         cv.circle(int(cx), 208, 4, TEAL)
         cv.ring(int(cx), 208, 6, GOLD, 1)
-        draw_text(cv, ex, 212, tm, 8, DARKRED)
-        draw_text(cv, ex + text_width(tm + " ", 8), 212, txt, 8, INK)
+        draw_text(cv, ex, 212, tm, 6, DARKRED)
+        draw_text(cv, ex + text_width(tm + " ", 6), 212, txt, 6, INK)
+        ex += twd + 7
     cv.hline(0, 223, W, LGREY, 1)
     # ---- stories
     row1_y, row1_h = 230, 160
@@ -819,10 +828,10 @@ def build():
         by = 750
         for b in BRIEFS[col * 8:(col + 1) * 8]:
             num, _, rest = b.partition(" ")
-            draw_text(cv, bx, by, num, 8.5, TEAL)
-            nx = bx + text_width(num + " ", 8.5)
-            by = draw_para(cv, nx, by, rest, 8.5, INK, 229 - (nx - bx), 11)
-            by += 3
+            draw_text(cv, bx, by, num, 7.5, TEAL)
+            nx = bx + text_width(num + " ", 7.5)
+            by = draw_para(cv, nx, by, rest, 7.5, INK, 229 - (nx - bx), 9.5)
+            by += 2
     # ---- date check
     cv.rect(12, 938, 1000, 38, RED, 2)
     draw_text(cv, 24, 948, "DATE CHECK", 11, RED)
@@ -832,19 +841,19 @@ def build():
               "3 DEC \u00b7 NOBEL CHAIR OUSTED 2 DEC \u00b7 BITCOIN CRASH "
               "3 DEC \u00b7 TURKEY QUAKE 3 DEC \u00b7 INDIA BILLS 3 DEC "
               "\u00b7 KYIV MALL STRIKE 3 DEC (THE MOURNING DAY IS 4 DEC).",
-              9, INK, 850, 12)
+              7.5, INK, 850, 10)
     # ---- footer
     draw_text(cv, W // 2, 986,
               "REPORTED 4 DEC 2026 \u2014 SOURCES: REUTERS, BBC, "
               "AL JAZEERA, GUARDIAN, KCNA, UN, NHS, FIDE, BOM, ACCC "
               "\u00b7 CONFIRMED 2+ OUTLETS \u00b7 OFFICIAL COURT/AGENCY "
               "\u00b7 CLAIM UNVERIFIED \u00b7 TODAY SCHEDULED",
-              7.5, GREY, "center")
+              6, GREY, "center")
     draw_text(cv, W // 2, 1002,
               "MARKETS AT PRESS TIME: BITCOIN $55K \u00b7 BRENT $95.53 "
               "\u00b7 GOLD AT TWO-WEEK HIGH \u00b7 SCENES ARE EDITORIAL "
               "ILLUSTRATIONS, NOT PHOTOGRAPHS.",
-              7.5, GREY, "center")
+              6, GREY, "center")
     return cv
 
 
