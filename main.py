@@ -11,6 +11,11 @@ timeline (the twist: the day told as a clock), 13 numbered stories
 each with its own flat code-drawn illustration, world map with
 numbered pins, briefs, DATE CHECK box, sources footer.
 
+Font revised 4 Dec (rev2, at Bos's request "lebih tebal + rapi"):
+glyphs widened (XWIDE 1.22), strokes thickened (t=size/6, min 2
+for size>=9), m/r/u/e/6/%/euro redrawn; sizes rebalanced so the
+wider text still fits the cards.
+
 All 13 main stories happened, or were first reported, on Friday
 4 December 2026, verified against Reuters/AP/BBC/Al Jazeera/
 Guardian/KCNA/UN/NHS/FIDE/BOM/ACCC and the 4 Dec news roundups:
@@ -222,7 +227,7 @@ FONT = {
     "b": "0,0 0,11;0,7 1,5 5,5 6,6 6,9 5,11 1,11 0,10",
     "c": "6,6 5,4 2,4 0,6 0,9 2,11 5,11 6,9",
     "d": "6,0 6,11;6,7 5,5 1,5 0,6 0,9 1,11 5,11 6,10",
-    "e": "6,8 6,7 5,5 2,5 0,7 0,9 2,11 5,11 6,10;0,8 6,8",
+    "e": "6,9 6,7 5,5 2,5 0,7 0,9 2,11 5,11 6,10;0,8 6,8",
     "f": "4,0 2,0 1,2 1,11;0,5 4,5",
     "g": "6,5 5,4 1,4 0,5 0,9 1,11 5,11 6,10 6,7;6,11 6,13 5,14 2,14 1,12",
     "h": "0,0 0,11;0,7 1,5 5,5 6,6 6,11",
@@ -230,15 +235,15 @@ FONT = {
     "j": "4,4 4,12 3,14 1,14;4,0 4,2",
     "k": "0,0 0,11;5,4 0,7;1,6 5,11",
     "l": "2,0 2,11",
-    "m": "0,11 0,5 1,4 3,5 3,11;3,5 4,4 5,5 5,11",
-    "n": "0,11 0,4 1,4 5,4 6,6 6,11",
+    "m": "0,11 0,5 1,4 2,4 3,5 3,11;3,5 4,4 5,4 6,6 6,11",
+    "n": "0,11 0,5 1,4 5,4 6,5 6,11",
     "o": "1,5 5,5 6,6 6,9 5,11 1,11 0,10 0,7 1,5",
     "p": "0,4 0,14;0,7 1,5 5,5 6,6 6,9 5,11 1,11 0,10",
     "q": "6,4 6,14;6,7 5,5 1,5 0,6 0,9 1,11 5,11 6,10",
-    "r": "0,11 0,4;0,6 1,4 4,4 5,5",
+    "r": "0,11 0,4;0,7 1,4 5,4 6,6",
     "s": "5,5 4,4 2,4 1,5 0,7 1,8 5,8 6,9 6,10 5,11 3,11 1,10",
     "t": "3,0 3,11;1,6 5,6;3,11 5,11",
-    "u": "0,4 0,9 1,11 5,11 6,9 6,4",
+    "u": "0,4 0,9 2,11 4,11 6,9 6,4",
     "v": "0,4 3,11 6,4",
     "w": "0,4 1,11 3,5 5,11 6,4",
     "x": "0,4 6,11;6,4 0,11",
@@ -250,7 +255,7 @@ FONT = {
     "3": "1,1 2,0 4,0 6,2 6,3 4,5 3,5;3,5 5,5 6,6 6,9 5,11 3,11 1,10",
     "4": "4,0 4,11;0,7 6,7;0,7 4,0",
     "5": "6,0 0,0 0,5 4,5 6,6 6,9 5,11 2,11 0,10",
-    "6": "6,1 5,0 2,0 1,2 0,5 0,8 1,11 5,11 6,9 6,7 5,5 2,5 1,7",
+    "6": "6,2 5,0 2,0 1,2 0,5 0,8 1,11 5,11 6,9 6,7 5,5 2,5 1,6",
     "7": "0,0 6,0 3,11",
     "8": "2,0 5,0 6,1 6,3 5,5 2,5 1,3 1,1 2,0;2,5 5,5 6,7 6,9 5,11 2,11 1,9 1,7 2,5",
     "9": "2,1 4,0 6,2 6,5 5,7 2,7 1,5 1,3 2,1;6,5 6,10 5,11 3,11",
@@ -266,9 +271,9 @@ FONT = {
     "(": "4,0 2,3 2,8 4,11",
     ")": "2,0 4,3 4,8 2,11",
     "/": "5,0 1,11",
-    "%": "5,0 1,11;1,1 2,1 2,2 1,2;4,9 5,9 5,10 4,10",
+    "%": "5,0 1,11;1,0 3,0 3,2 1,2;4,9 6,9 6,11 4,11",
     "$": "3,0 3,11;5,2 4,0 2,0 1,1 0,3 1,5 5,6 6,8 6,10 5,11 3,11 1,10",
-    "\u20ac": "6,2 5,0 2,0 0,2 0,9 2,11 5,11 6,9;0,4 4,4;0,7 4,7",
+    "\u20ac": "6,2 5,0 2,0 0,2 0,9 2,11 5,11 6,9;0,4 6,4;0,7 6,7",
     "\u00b0": "2,0 4,0 4,2 2,2 2,0",
     "+": "3,4 3,10;0,7 6,7",
     "!": "3,0 3,8;3,10 3,11",
@@ -305,15 +310,19 @@ def _adv(ch):
     return 7
 
 
+XWIDE = 1.22  # horizontal stretch: the old 6-wide grid read tall-thin
+
+
 def text_width(s, size):
-    sc = size / 11.0
+    sc = size / 11.0 * XWIDE
     return sum(_adv(ch) * sc for ch in s)
 
 
 def draw_text(cv, x, y, s, size, color, align="left"):
     """Draw text; y is the TOP of the cap height. Returns width drawn."""
     sc = size / 11.0
-    t = max(1, int(round(size / 8.0)))
+    xsc = sc * XWIDE
+    t = 1 if size <= 8 else max(2, int(round(size / 6.0)))
     w = text_width(s, size)
     if align == "center":
         x -= w / 2
@@ -325,10 +334,10 @@ def draw_text(cv, x, y, s, size, color, align="left"):
             for i in range(len(stroke) - 1):
                 x0, y0 = stroke[i]
                 x1, y1 = stroke[i + 1]
-                cv.seg(int(round(cx + x0 * sc)), int(round(y + y0 * sc)),
-                       int(round(cx + x1 * sc)), int(round(y + y1 * sc)),
+                cv.seg(int(round(cx + x0 * xsc)), int(round(y + y0 * sc)),
+                       int(round(cx + x1 * xsc)), int(round(y + y1 * sc)),
                        color, t)
-        cx += _adv(ch) * sc
+        cx += _adv(ch) * xsc
     return w
 
 
@@ -699,12 +708,12 @@ STATS = [
 ]
 
 TIMELINE = [
-    ("00:15", "Gaza force: first 500 troops", 20),
-    ("04:50", "UN: Gaza floods, 2,800 shelters", 205),
-    ("DAWN", "Kim crosses home by train", 400),
-    ("09:30", "Bolton sentencing", 575),
-    ("13:30", "US jobs report", 740),
-    ("15:00", "Chess Game 9, Geneva", 880),
+    ("00:15", "Gaza force: first 500 troops", 16),
+    ("04:50", "UN: Gaza floods, 2,800 shelters", 215),
+    ("DAWN", "Kim crosses home by train", 425),
+    ("09:30", "Bolton sentencing", 615),
+    ("13:30", "US jobs report", 750),
+    ("15:00", "Chess Game 9, Geneva", 872),
 ]
 
 
@@ -712,38 +721,39 @@ def draw_card(cv, x, y, w, h, num, hero):
     kicker, headline, body, source, badge, bg, fg = STORIES[num - 1]
     cv.fill_rect(x, y, w, h, WHITE)
     cv.rect(x, y, w, h, LGREY, 1)
-    ih = 62 if hero else 46
+    ih = 62 if hero else 40
     ILLUSTRATIONS[num - 1](cv, x, y, w, ih)
     cv.circle(x + 17, y + 16, 10, TEAL)
     draw_text(cv, x + 17, y + 11, str(num), 11, WHITE, "center")
     ty = y + ih + 4
     draw_text(cv, x + 7, ty, kicker, 9, RED)
     ty += 14
-    hs = 13 if hero else 12
+    hs = 12 if hero else 11
     for line in wrap(headline, hs, w - 14):
         draw_text(cv, x + 7, ty, line, hs, INK)
-        ty += hs + 6
+        ty += hs + 5
     ty += 1
-    bs = 10 if hero else 9
+    bs = 9 if hero else 8.5
     for line in wrap(body, bs, w - 14):
         draw_text(cv, x + 7, ty, line, bs, (51, 51, 51))
-        ty += bs + 4
+        ty += bs + 3
     sy = y + h - 13
-    draw_text(cv, x + 7, sy, source, 8, GREY)
-    bw = text_width(badge, 8) + 10
-    bx = int(x + 7 + text_width(source, 8) + 6)
+    ss = 8 if hero else 7.5
+    draw_text(cv, x + 7, sy, source, ss, GREY)
+    bw = text_width(badge, ss) + 10
+    bx = int(x + 7 + text_width(source, ss) + 6)
     cv.fill_rect(bx, sy - 1, int(bw), 12, bg)
-    draw_text(cv, bx + 5, sy + 1, badge, 8, fg)
+    draw_text(cv, bx + 5, sy + 1, badge, ss, fg)
 
 
 def build():
     cv = Canvas(W, H, PAPER)
     # ---- header
     cv.fill_rect(0, 0, W, 100, TEAL)
-    draw_text(cv, 16, 12, "THE WORLD TODAY", 46, WHITE)
+    draw_text(cv, 16, 12, "THE WORLD TODAY", 40, WHITE)
     draw_text(cv, 16, 64, "ONE DAY \u00b7 ONE PAGE \u00b7 EVERY STORY DATED",
               10, GOLD)
-    draw_text(cv, 1008, 10, "FRIDAY, 4 DECEMBER 2026", 27, LGOLD,
+    draw_text(cv, 1008, 10, "FRIDAY, 4 DECEMBER 2026", 24, LGOLD,
               "right")
     draw_text(cv, 1008, 46, "13 STORIES \u00b7 6 CONTINENTS \u00b7 15 SOURCES",
               9, (191, 224, 210), "right")
@@ -751,17 +761,17 @@ def build():
               (191, 224, 210), "right")
     # ---- ticker
     cv.fill_rect(0, 100, W, 26, GOLD)
-    draw_text(cv, 16, 106, "KYIV HOLDS DAY OF MOURNING", 11, DARKRED)
-    tw = text_width("KYIV HOLDS DAY OF MOURNING ", 11)
+    draw_text(cv, 16, 106, "KYIV HOLDS DAY OF MOURNING", 10, DARKRED)
+    tw = text_width("KYIV HOLDS DAY OF MOURNING ", 10)
     draw_text(cv, 16 + tw, 106,
               "\u00b7 KIM RETURNS HOME \u00b7 US JOBS DUE 13:30 UTC "
               "\u00b7 ITALY STRIKE \u00b7 SYDNEY 41\u00b0C \u00b7 BOLTON "
-              "SENTENCED TODAY", 11, INK)
+              "SENTENCED TODAY", 10, INK)
     # ---- stats strip
     cv.fill_rect(0, 126, W, 54, WHITE)
     for i, (num, lbl) in enumerate(STATS):
         cx = int((i + 0.5) * W / 6)
-        draw_text(cv, cx, 134, num, 23, TEAL, "center")
+        draw_text(cv, cx, 134, num, 22, TEAL, "center")
         draw_text(cv, cx, 162, lbl, 8, GREY, "center")
         if i:
             cv.vline(int(i * W / 6), 132, 42, (227, 220, 198), 1)
@@ -772,12 +782,12 @@ def build():
     cv.hline(16, 208, W - 32, GOLD, 2)
     for tm, txt, ex in TIMELINE:
         full = tm + " " + txt
-        twd = text_width(full, 9)
+        twd = text_width(full, 8)
         cx = ex + twd / 2
         cv.circle(int(cx), 208, 4, TEAL)
         cv.ring(int(cx), 208, 6, GOLD, 1)
-        draw_text(cv, ex, 212, tm, 9, DARKRED)
-        draw_text(cv, ex + text_width(tm + " ", 9), 212, txt, 9, INK)
+        draw_text(cv, ex, 212, tm, 8, DARKRED)
+        draw_text(cv, ex + text_width(tm + " ", 8), 212, txt, 8, INK)
     cv.hline(0, 223, W, LGREY, 1)
     # ---- stories
     row1_y, row1_h = 230, 160
@@ -809,10 +819,10 @@ def build():
         by = 750
         for b in BRIEFS[col * 8:(col + 1) * 8]:
             num, _, rest = b.partition(" ")
-            draw_text(cv, bx, by, num, 9, TEAL)
-            nx = bx + text_width(num + " ", 9)
-            by = draw_para(cv, nx, by, rest, 9, INK, 229 - (nx - bx), 12)
-            by += 5
+            draw_text(cv, bx, by, num, 8.5, TEAL)
+            nx = bx + text_width(num + " ", 8.5)
+            by = draw_para(cv, nx, by, rest, 8.5, INK, 229 - (nx - bx), 11)
+            by += 3
     # ---- date check
     cv.rect(12, 938, 1000, 38, RED, 2)
     draw_text(cv, 24, 948, "DATE CHECK", 11, RED)
@@ -829,12 +839,12 @@ def build():
               "AL JAZEERA, GUARDIAN, KCNA, UN, NHS, FIDE, BOM, ACCC "
               "\u00b7 CONFIRMED 2+ OUTLETS \u00b7 OFFICIAL COURT/AGENCY "
               "\u00b7 CLAIM UNVERIFIED \u00b7 TODAY SCHEDULED",
-              9, GREY, "center")
+              7.5, GREY, "center")
     draw_text(cv, W // 2, 1002,
               "MARKETS AT PRESS TIME: BITCOIN $55K \u00b7 BRENT $95.53 "
               "\u00b7 GOLD AT TWO-WEEK HIGH \u00b7 SCENES ARE EDITORIAL "
               "ILLUSTRATIONS, NOT PHOTOGRAPHS.",
-              9, GREY, "center")
+              7.5, GREY, "center")
     return cv
 
 
